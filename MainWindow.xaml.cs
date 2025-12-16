@@ -66,6 +66,7 @@ namespace PingPong
 
             DisplayTitle.Content = "Játékos felvétele";
 
+            btnSubmit.Click -= AddPlayer;
             btnSubmit.Click += AddPlayer;
 
             btnSubmit.Content = "Felvétel";
@@ -84,12 +85,9 @@ namespace PingPong
             {
                 errorMessage += "Adjon meg nevet! ";
             }
-            if (tbSkill.Text != "" && int.TryParse(tbSkill.Text, out int skill))
+            if (!int.TryParse(tbSkill.Text, out int skill) || skill < 0 || skill > 100)
             {
-                if (skill > 100 || skill < 0)
-                {
-                    errorMessage += "Érvénytelen értékelés!";
-                }
+                errorMessage += "Érvénytelen értékelés! ";
             }
             else if (tbSkill.Text == "")
             {
@@ -97,12 +95,9 @@ namespace PingPong
 
             }
 
-            if ((tbRank.Text != "" && int.TryParse(tbRank.Text, out int rank)) )
+            if (!int.TryParse(tbRank.Text, out int rank) || rank <= 0)
             {
-                if (rank <= 0)
-                {
-                    errorMessage += "Érvénytelen rank!";
-                }
+                errorMessage += "Érvénytelen rank! ";
             }
             else if (tbRank.Text == "")
             {
@@ -113,12 +108,12 @@ namespace PingPong
             {
                 Player player = new Player();
                 player.Name = tbName.Text;
-                player.Rank = int.Parse(tbRank.Text);
+                player.Rank = rank;
                 if(player.Rank > players.Count+1)
                 {
                     player.Rank = players.Count+1;
                 }
-                player.SkillPoints = int.Parse(tbSkill.Text);
+                player.SkillPoints = skill;
                 player.Description = tbDesc.Text;
 
                 bool changeNeeded = false;
@@ -173,9 +168,14 @@ namespace PingPong
 
             DisplayTitle.Content = "Játékos szerkesztése";
 
+            btnEditSubmit.Click -= ChangePlayer;
             btnEditSubmit.Click += ChangePlayer;
 
             cbEditName.Items.Clear();
+            tbEditDesc.Text = "";
+            tbEditRank.Text = "";
+            tbEditSkill.Text = "";
+            
 
             foreach (var player in players)
             {
@@ -323,6 +323,7 @@ namespace PingPong
 
             DisplayTitle.Content = "Játékos törlése";
 
+            btnDeleteSubmit.Click -= DeletePlayer;
             btnDeleteSubmit.Click += DeletePlayer;
 
             cbDeleteName.Items.Clear();
@@ -397,6 +398,7 @@ namespace PingPong
 
             DisplayTitle.Content = "Meccs tervezése";
 
+            btnPlanMatch.Click -= PlanGame;
             btnPlanMatch.Click += PlanGame;
 
             lblErrorMessage.Content = "";
@@ -452,111 +454,91 @@ namespace PingPong
                     case "3":
                         int win1 = 0;
                         int win2 = 0;
-                        while (true)
+                        while (win1 < 2 && win2 < 2)
                         {
-                            if (win1 > win2 && win1 == 2)
-                            {
-                                MessageBox.Show($"{player1.Name} nyerte a teljes mérkőzést.");
-                                break;
-                            }
-                            if (win2 > win1 && win2 == 2)
-                            {
-                                MessageBox.Show($"{player2.Name} nyerte a teljes mérkőzést.");
-                                break;
-                            }
-
                             result = SimulateGame(player1, player2);
                             message = result.Item1;
                             winner = result.Item2;
+
                             MessageBox.Show(message, "Meccs eredménye");
 
-
-                            if (winner.Name == player1.Name) win1++;
-                            else if (winner.Name == player2.Name) win2++;
-
+                            if (winner == player1) win1++;
+                            else win2++;
                         }
+
+                        MessageBox.Show(
+                            win1 == 2
+                                ? $"{player1.Name} nyerte a teljes mérkőzést."
+                                : $"{player2.Name} nyerte a teljes mérkőzést."
+                        );
+
                         break;
                     case "5":
                         win1 = 0;
                         win2 = 0;
-                        while (true)
+                        while (win1 < 3 && win2 < 3)
                         {
-                            if (win1 > win2 && win1 == 3)
-                            {
-                                MessageBox.Show($"{player1.Name} nyerte a teljes mérkőzést.");
-                                break;
-                            }
-                            if (win2 > win1 && win2 == 3)
-                            {
-                                MessageBox.Show($"{player2.Name} nyerte a teljes mérkőzést.");
-                                break;
-                            }
-
                             result = SimulateGame(player1, player2);
                             message = result.Item1;
                             winner = result.Item2;
+
                             MessageBox.Show(message, "Meccs eredménye");
 
-
-                            if (winner.Name == player1.Name) win1++;
-                            else if (winner.Name == player2.Name) win2++;
-
+                            if (winner == player1) win1++;
+                            else win2++;
                         }
+
+                        MessageBox.Show(
+                            win1 == 3
+                                ? $"{player1.Name} nyerte a teljes mérkőzést."
+                                : $"{player2.Name} nyerte a teljes mérkőzést."
+                        );
+
                         break;
                 }
 
-                if(player1.Name == winner.Name)
-                {
-                    if (player1.Rank != 1)
+                if(player1== winner && player1.Rank != 1)
+                {   
+                    if (winner.SkillPoints < player2.SkillPoints)
                     {
-                        for (int i = 0; i < players.Count; i++)
-                        {
-                            var p = players[i];
-                            if (p.Name == winner.Name && winner.SkillPoints <= player2.SkillPoints)
-                            {
-                                players[i].SkillPoints += (player2.SkillPoints - winner.SkillPoints) / 10;
+                        int oldRank = winner.Rank;
+                        winner.SkillPoints += (player2.SkillPoints - player1.SkillPoints) / 10;
 
-                                players[i].Rank--;
-                                foreach (var pl in players)
+                        winner.Rank--;
+                        foreach (var pl in players)
                                 {
-                                    if (pl.Rank == winner.Rank && pl != winner)
+                                    if (pl.Rank == oldRank - 1 && pl != winner)
                                     {
                                         pl.Rank++;
                                         break;
                                     }
                                 }
-                                break;
 
-                            }
-                        }
                     }
                 }
-                else 
+                
+                
+                else if (player2.Rank != 1 && player2 == winner)
                 {
-                    if (player2.Rank != 1)
+                    if (winner.SkillPoints < player1.SkillPoints)
                     {
-                        for (int i = 0; i < players.Count; i++)
+                        int oldRank = winner.Rank;
+                        winner.SkillPoints += (player1.SkillPoints - player2.SkillPoints) / 10;
+
+                        winner.Rank--;
+                        foreach (var pl in players)
                         {
-                            var p = players[i];
-                            if (p.Name == winner.Name && winner.SkillPoints <= player1.SkillPoints)
+                            if (pl.Rank == oldRank - 1 && pl != winner)
                             {
-                                players[i].SkillPoints += (player1.SkillPoints - winner.SkillPoints) / 10;
-
-                                players[i].Rank--;
-                                foreach (var pl in players)
-                                {
-                                    if (pl.Rank == winner.Rank - 1)
-                                    {
-                                        pl.Rank++;
-                                        break;
-                                    }
-                                }
+                                pl.Rank++;
                                 break;
-
                             }
                         }
+
                     }
                 }
+                UpdateJSON("Datas.json");
+                ReadJSON("Datas.json");
 
             }
         }
