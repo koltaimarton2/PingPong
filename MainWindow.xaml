@@ -5,14 +5,22 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PingPong"
         mc:Ignorable="d"
-        Title="MainWindow" Height="500" Width="800" FontFamily="Arial" FontSize="20">
+        Title="PingPong Liga" Height="500" Width="900" FontFamily="Arial" FontSize="20">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="3*" />
             <ColumnDefinition Width="5*" />
         </Grid.ColumnDefinitions>
+        <Grid.Resources>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="CadetBlue"/>
+                <Setter Property="BorderBrush" Value="DarkSlateGray"/>
+                <Setter Property="BorderThickness" Value="3"/>
+                <Setter Property="Margin" Value="5 50 0 5"/>
+            </Style>
+        </Grid.Resources>
         <Label FontSize="25" FontWeight="Bold" FontFamily="Arial" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" Margin="6 2 6 0" VerticalAlignment="Top"  Background="CadetBlue" BorderBrush="DarkSlateGray" BorderThickness="3">Asztalitenisz ranglista</Label>
-        <Border Grid.Column="0" Grid.Row="1" Grid.RowSpan="4" Background="CadetBlue" BorderBrush="DarkSlateGray" BorderThickness="3" Margin="5 50 0 5">
+        <Border Grid.Column="0" Grid.Row="1" >
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto"></RowDefinition>
@@ -24,84 +32,142 @@
                     <RowDefinition Height="auto"></RowDefinition>
                     <RowDefinition Height="auto"></RowDefinition>
                 </Grid.RowDefinitions>
-                <Label Grid.Row="0" Content="Játékosok" HorizontalAlignment="Center" FontWeight="Bold" Margin="5 5 5 5"></Label>
-                <Button x:Name="ListPlayers" Grid.Row="1" Height="30" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" MaxWidth="300" Margin="5 5 5 5" >Kilistázás</Button>
-                <Button x:Name="AddPlayers" Grid.Row="2" Height="30" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" MaxWidth="300" Margin="5 5 5 5" >Felvétel</Button>
-                <Button x:Name="EditPlayers" Grid.Row="3" Height="30" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" MaxWidth="300" Margin="5 5 5 5" >Szerkesztés</Button>
-                <Button x:Name="DeletePlayers" Grid.Row="4" Height="30" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" MaxWidth="300" Margin="5 5 5 5" >Törlés</Button>
-                <Label Grid.Row="5" Content="Meccsek" HorizontalAlignment="Center" FontWeight="Bold" Margin="5 5 5 5"></Label>
-                <Button x:Name="AddMatch" Grid.Row="6" Height="30" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2" MaxWidth="300" Margin="5 5 5 5" >Tervezés</Button>
+                <Grid.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Height" Value="30" />
+                        <Setter Property="Background" Value="LightBlue" />
+                        <Setter Property="BorderBrush" Value="DarkSlateGray" />
+                        <Setter Property="BorderThickness" Value="2" />
+                        <Setter Property="Margin" Value="5 5 5 5" />
+                    </Style>
+                    <Style TargetType="Label">
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Margin" Value="5 5 5 5"/>
+                    </Style>
+                </Grid.Resources>
+                <Label Grid.Row="0" Content="Játékosok" ></Label>
+                <Button x:Name="ListPlayers" Grid.Row="1">Kilistázás</Button>
+                <Button x:Name="AddPlayers" Grid.Row="2">Felvétel</Button>
+                <Button x:Name="EditPlayers" Grid.Row="3">Szerkesztés</Button>
+                <Button x:Name="DeletePlayers" Grid.Row="4">Törlés</Button>
+                <Label Grid.Row="5" Content="Meccsek" ></Label>
+                <Button x:Name="AddMatch" Grid.Row="6">Tervezés</Button>
             </Grid>
         </Border>
-        <Border x:Name="Display" Grid.Column="1" Grid.Row="0" BorderBrush="DarkSlateGray" BorderThickness="3" Margin="5 50 5 5" >
+        <Border x:Name="Display" Grid.Column="1" Grid.Row="0" >
             <Grid>
+                <Grid.Resources>
+                    <Style TargetType="Grid">
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="Grid.Row" Value="1"/>
+                    </Style>
+                    <Style TargetType="ComboBox">
+                        <Setter Property="Width" Value="200"/>
+                    </Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Width" Value="150"/>
+                        <Setter Property="Margin" Value="0 10 0 0"/>
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="Background" Value="LightBlue"/>
+                        <Setter Property="BorderBrush" Value="DarkSlateGray"/>
+                        <Setter Property="BorderThickness" Value="2"/>
+                    </Style>
+                </Grid.Resources>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto"></RowDefinition>
                     <RowDefinition Height="auto"></RowDefinition>
                     <RowDefinition Height="auto"></RowDefinition>
                 </Grid.RowDefinitions>
                 <Label x:Name="DisplayTitle" Grid.Row="0" FontWeight="Bold" HorizontalAlignment="Center">Placeholder</Label>
-                <Grid  x:Name="gridList" Visibility="Hidden" Grid.Row="1">
+                <Grid  x:Name="gridList" Visibility="Hidden">
                     <Grid.RowDefinitions>
                         <RowDefinition></RowDefinition>
-
                     </Grid.RowDefinitions>
-                    <ListBox x:Name="lbList" Background="CadetBlue" BorderBrush="DarkSlateGray" Grid.Row="0" Height="330"   ScrollViewer.CanContentScroll="True" Margin="5 5 5 5"/>
+                    <ListBox x:Name="lbList" Background="CadetBlue" BorderBrush="DarkSlateGray" Grid.Row="0" Height="330" ScrollViewer.CanContentScroll="True" MinWidth="400" Margin="5"/>
 
                 </Grid>
-                <Grid x:Name="gridAdd" Visibility="Hidden" Grid.Row="1" HorizontalAlignment="Center">
+                <Grid x:Name="gridAdd" Visibility="Hidden">
                     <Grid.RowDefinitions>
                         <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="0" Margin="10 10 10 10">
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5">
-                            <Label Content="Név:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbName" Width="200"/>
+                    <StackPanel Grid.Row="0" Margin="10 10 10 10" Orientation="Vertical">
+                        <StackPanel.Resources>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Orientation" Value="Horizontal" />
+                                <Setter Property="Margin" Value="0 5 0 5" />
+                            </Style>
+                            <Style TargetType="Label">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Width" Value="100"/>
+                            </Style>
+                            <Style TargetType="TextBox">
+                                <Setter Property="Width"  Value="200" />
+                                <Setter Property="Height"  Value="30" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <StackPanel>
+                            <Label Content="Név:"/>
+                            <TextBox x:Name="tbName"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5">
-                            <Label Content="Rank:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbRank" Width="200"/>
+                        <StackPanel>
+                            <Label Content="Rank:"/>
+                            <TextBox x:Name="tbRank"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5" >
-                            <Label Content="Értékelés:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbSkill" Width="200"/>
+                        <StackPanel>
+                            <Label Content="Értékelés:"/>
+                            <TextBox x:Name="tbSkill"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5" >
-                            <Label Content="Leírás:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbDesc" Width="200"/>
+                        <StackPanel>
+                            <Label Content="Leírás:"/>
+                            <TextBox x:Name="tbDesc" />
                         </StackPanel>
 
-                        <Button x:Name="btnSubmit" Content="Hozzáadás" Width="150" Margin="0 10 0 0" HorizontalAlignment="Center" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2"/>
+                        <Button x:Name="btnSubmit" Content="Hozzáadás"/>
 
                     </StackPanel>
                 </Grid>
-                <Grid x:Name="gridEdit" Visibility="Hidden" Grid.Row="1" HorizontalAlignment="Center">
+                <Grid x:Name="gridEdit" Visibility="Hidden">
                     <Grid.RowDefinitions>
                         <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="0" Margin="10 10 10 10">
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5">
-                            <Label Content="Név:" Width="100" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Row="0" Margin="10 10 10 10" Orientation="Vertical">
+                        <StackPanel.Resources>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Orientation" Value="Horizontal" />
+                                <Setter Property="Margin" Value="0 5 0 5" />
+                            </Style>
+                            <Style TargetType="Label">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Width" Value="100"/>
+                            </Style>
+                            <Style TargetType="TextBox">
+                                <Setter Property="Width"  Value="200" />
+                                <Setter Property="Height"  Value="30" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <StackPanel>
+                            <Label Content="Név:"/>
                             <ComboBox x:Name="cbEditName" Width="200" DropDownClosed="LoadEditData"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5">
-                            <Label Content="Rank:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbEditRank" Width="200"/>
+                        <StackPanel>
+                            <Label Content="Rank:"/>
+                            <TextBox x:Name="tbEditRank"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5" >
-                            <Label Content="Értékelés:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbEditSkill" Width="200"/>
+                        <StackPanel>
+                            <Label Content="Értékelés:"/>
+                            <TextBox x:Name="tbEditSkill" />
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0 5 0 5" >
-                            <Label Content="Leírás:" Width="100" VerticalAlignment="Center"/>
-                            <TextBox x:Name="tbEditDesc" Width="200"/>
+                        <StackPanel>
+                            <Label Content="Leírás:"/>
+                            <TextBox x:Name="tbEditDesc"/>
                         </StackPanel>
 
-                        <Button x:Name="btnEditSubmit" Content="Hozzáadás" Width="150" Margin="0 10 0 0" HorizontalAlignment="Center" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2"/>
+                        <Button x:Name="btnEditSubmit" Content="Hozzáadás"/>
 
                     </StackPanel>
                 </Grid>
-                <Grid x:Name="gridDelete" Visibility="Hidden" Grid.Row="1" HorizontalAlignment="Center">
+                <Grid x:Name="gridDelete" Visibility="Hidden">
                     <Grid.RowDefinitions>
                         <RowDefinition></RowDefinition>
                     </Grid.RowDefinitions>
@@ -111,11 +177,11 @@
                             <ComboBox x:Name="cbDeleteName" Width="200"/>
                         </StackPanel>
 
-                        <Button x:Name="btnDeleteSubmit" Content="Törlés" Width="150" Margin="0 10 0 0" HorizontalAlignment="Center" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2"/>
+                        <Button x:Name="btnDeleteSubmit" Content="Törlés"/>
 
                     </StackPanel>
                 </Grid>
-                <Grid x:Name="gridPlan" Visibility="Hidden" Grid.Row="1" HorizontalAlignment="Center">
+                <Grid x:Name="gridPlan" Visibility="Hidden">
                     <Grid.RowDefinitions>
                         <RowDefinition></RowDefinition>
                         <RowDefinition></RowDefinition>
@@ -125,16 +191,34 @@
                         <RowDefinition></RowDefinition>
 
                     </Grid.RowDefinitions>
-                    <ComboBox x:Name="cbPlayer1" Width="200" Margin="0 10 0 10" Grid.Row="0" Height="40" />
-                    <Label Grid.Row="1" Content="VS" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="25"/>
-                    <ComboBox x:Name="cbPlayer2" Width="200" Margin="0 10 0 10" Grid.Row="2" Height="40" />
-                    <Label Grid.Row="3" Content="Best Of" HorizontalAlignment="Center" VerticalAlignment="Center"  Margin="0 0 0 10"/>
+                    <Grid.Resources>
+                        <Style TargetType="ComboBox">
+                            <Setter Property="Width" Value="200"/>
+                            <Setter Property="Margin" Value="0 10 0 10"/>
+                            <Setter Property="Height" Value="40"/>
+                        </Style>
+                        <Style TargetType="Label">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </Grid.Resources>
+                    <ComboBox x:Name="cbPlayer1" Grid.Row="0"/>
+                    <Label Grid.Row="1" Content="VS" FontWeight="Bold" FontSize="25"/>
+                    <ComboBox x:Name="cbPlayer2" Grid.Row="2"/>
+                    <Label Grid.Row="3" Content="Best Of" Margin="0 0 0 10"/>
                     <StackPanel x:Name="spRadios" Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="4">
-                        <RadioButton x:Name="rbBestOf1" Content="1" GroupName="BestOf" IsChecked="True" HorizontalAlignment="Center" Margin="0 0 0 5"/>
-                        <RadioButton x:Name="rbBestOf3" Content="3" GroupName="BestOf" IsChecked="True" HorizontalAlignment="Center" Margin="0 0 0 5"/>
-                        <RadioButton x:Name="rbBestOf5" Content="5" GroupName="BestOf" HorizontalAlignment="Center" Margin="0 0 0 10"/>
+                        <StackPanel.Resources>
+                            <Style TargetType="RadioButton">
+                                <Setter Property="GroupName" Value="BestOf"/>
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="0 0 0 5"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <RadioButton x:Name="rbBestOf1" Content="1"/>
+                        <RadioButton x:Name="rbBestOf3" Content="3" IsChecked="True"/>
+                        <RadioButton x:Name="rbBestOf5" Content="5"/>
                     </StackPanel>
-                    <Button x:Name="btnPlanMatch" Content="Meccs tervezése" Width="175" Margin="0 0 0 0" Grid.Row="5" Height="40" HorizontalAlignment="Center" VerticalAlignment="Top" Background="LightBlue" BorderBrush="DarkSlateGray" BorderThickness="2"/>
+                    <Button x:Name="btnPlanMatch" Content="Meccs tervezése" Width="175" Margin="0" Grid.Row="5" Height="40" VerticalAlignment="Top"/>
                 </Grid>
                 <Label Name="lblErrorMessage" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Red"></Label>
             </Grid>
