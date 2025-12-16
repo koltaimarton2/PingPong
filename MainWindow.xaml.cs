@@ -499,7 +499,7 @@ namespace PingPong
 
                 if(player1== winner && player1.Rank != 1)
                 {   
-                    if (winner.SkillPoints < player2.SkillPoints)
+                    if (winner.Rank > player2.Rank)
                     {
                         int oldRank = winner.Rank;
                         winner.SkillPoints += (player2.SkillPoints - player1.SkillPoints) / 10;
@@ -520,7 +520,7 @@ namespace PingPong
                 
                 else if (player2.Rank != 1 && player2 == winner)
                 {
-                    if (winner.SkillPoints < player1.SkillPoints)
+                    if (winner.Rank > player1.Rank)
                     {
                         int oldRank = winner.Rank;
                         winner.SkillPoints += (player1.SkillPoints - player2.SkillPoints) / 10;
